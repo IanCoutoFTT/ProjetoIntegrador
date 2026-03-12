@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EasyEats - Receitas Fáceis</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="logo">EasyEats</div>
+            <nav>
+                <ul>
+                    <li><a href="#">Início</a></li>
+                    <li><a href="#">Favoritos</a></li>
+                    <li><a href="#">Adicionar Receita</a></li>
+                    <li><a href="#">Contato</a></li>
+                    <li><a href="#">Login</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="container">
+            <h1>Descubra Receitas Incríveis</h1>
+            <p>Encontre as melhores receitas para todos os gostinhos. Fáceis de preparar o cofre!</p>
+        </div>
+    </section>
+
+    <main class="container">
+        <h2 class="section-title">Receitas Populares</h2>
+        
+        <div class="receitas-grid" id="receitas-container">
+            <!-- As receitas serão inseridas aqui via JavaScript -->
+        </div>
+    </main>
+
+    <section class="info-section">
+        <div class="container">
+            <div class="info-grid">
+                <div class="info-box">
+                    <h3>Sobre nós</h3>
+                    <p>EasyEats é o seu componente online para descobrir e preparar receitas incríveis no conforto do seu lar.</p>
+                </div>
+                
+                <div class="info-box">
+                    <h3>Links rápidos</h3>
+                    <ul>
+                        <li><a href="#">Início</a></li>
+                        <li><a href="#">Favoritos</a></li>
+                        <li><a href="#">Adicionar Receita</a></li>
+                        <li><a href="#">Contato</a></li>
+                    </ul>
+                </div>
+                
+                <div class="info-box">
+                    <h3>Redes Sociais</h3>
+                    <div class="social-links">
+                        <a href="#">WhatsApp</a>
+                        <a href="#">Instagram</a>
+                        <a href="#">Twitter</a>
+                        <a href="#">Linkedin</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 EasyEats. Todos os direitos reservados.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Dados das receitas
+        const receitas = [
+            {
+                nome: "Risotto de Cogumelos",
+                tempo: "40 min",
+                porcoes: "4 Modos",
+                autor: "A Projetos"
+            },
+            {
+                nome: "Frango à Parmegiana",
+                tempo: "80 min",
+                porcoes: "4 Fotos",
+                autor: "A Produtos"
+            },
+            {
+                nome: "Salada Caesar",
+                tempo: "30 min",
+                porcoes: "4 Fotos",
+                autor: "A Produtos"
+            },
+            {
+                nome: "Brownie de Chocolate",
+                tempo: "40 min",
+                porcoes: "4 Fotos",
+                autor: "A Produtos"
+            },
+            {
+                nome: "Lasanha de Carne",
+                tempo: "90 min",
+                porcoes: "4 Fotos",
+                autor: "A Produtos"
+            },
+            {
+                nome: "Macarrão cremoso na panela de pressão",
+                tempo: "20 min",
+                porcoes: "4 Fotos",
+                autor: "A Produtos"
+            }
+        ];
+
+        // Função para criar os cards das receitas
+        function carregarReceitas() {
+            const container = document.getElementById('receitas-container');
+            
+            receitas.forEach(receita => {
+                const card = document.createElement('div');
+                card.className = 'card';
+                
+                card.innerHTML = `
+                    <div class="card-content">
+                        <h3>${receita.nome}</h3>
+                        <div class="card-meta">
+                            <span>⏱️ ${receita.tempo}</span>
+                            <span>👥 ${receita.porcoes}</span>
+                            <span>👨‍🍳 ${receita.autor}</span>
+                        </div>
+                        <a href="#" class="btn">Ver Receita</a>
+                    </div>
+                `;
+                
+                container.appendChild(card);
+            });
+        }
+
+        // Carregar as receitas quando a página abrir
+        window.onload = carregarReceitas;
+
+        // Script básico para os links (apenas para demonstração)
+        document.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', (e) => {
+                if(link.getAttribute('href') === '#') {
+                    e.preventDefault();
+                    alert('Esta é uma demonstração. Em breve esta funcionalidade estará disponível!');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
